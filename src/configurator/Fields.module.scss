@@ -1,0 +1,144 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+.group {
+  padding: $space-5 0;
+  border-bottom: 1px solid $color-rule;
+
+  h2 {
+    margin-bottom: $space-4;
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: 400;
+  }
+}
+
+.row,
+.shapes,
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 10px 14px;
+  border: 1px solid $color-rule;
+  background: transparent;
+  font-size: 14px;
+  cursor: pointer;
+  @include fill-button($color-accent, #fff);
+
+  &[aria-pressed='true']:not([data-toggle]) {
+    @include chosen($color-deep, #fff);
+  }
+
+  // what can be switched off again lets its water down on hover
+  &[data-toggle][aria-pressed='true'] {
+    @include drain-button($color-deep, #fff, $color-text);
+  }
+
+  i {
+    width: 18px;
+    height: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 50%;
+  }
+}
+
+.shapes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  .chip {
+    flex-direction: column;
+    font-size: 13px;
+  }
+
+  svg {
+    width: 64px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+  }
+}
+
+.extras {
+  flex-direction: column;
+
+  .chip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px $space-3;
+    padding: $space-3 $space-4;
+    text-align: left;
+  }
+
+  strong {
+    font-family: $font-display;
+    font-size: 19px;
+    font-weight: 400;
+  }
+
+  span {
+    grid-row: 2;
+    opacity: 0.7;
+    font-size: 13px;
+  }
+
+  em {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: center;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.slider {
+  display: block;
+  margin-top: $space-4;
+
+  span {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+
+  output {
+    font-variant-numeric: tabular-nums;
+  }
+
+  input {
+    width: 100%;
+    height: 3px;
+    margin: $space-4 0 $space-2;
+    appearance: none;
+    background: linear-gradient($color-accent, $color-accent) left / 0 100% no-repeat $color-rule;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      width: 20px;
+      height: 20px;
+      appearance: none;
+      border: 2px solid $color-accent;
+      border-radius: 50%;
+      background: $color-paper;
+      transition: scale 0.25s $ease;
+    }
+
+    &::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border: 2px solid $color-accent;
+      border-radius: 50%;
+      background: $color-paper;
+    }
+
+    &:hover::-webkit-slider-thumb {
+      scale: 1.3;
+    }
+  }
+}

@@ -1,0 +1,125 @@
+@use '../../styles/tokens' as *;
+
+// the spare height above one screen is what keeps the panel pinned
+.process {
+  height: 200svh;
+  background: $color-deep;
+}
+
+.panel {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  color: #e9eee9;
+}
+
+.visual {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: inset(100% 0 0 0);
+    scale: 1.14;
+    transition:
+      clip-path 0.7s $ease,
+      scale 1.2s $ease;
+
+    &[data-active='true'] {
+      clip-path: inset(0);
+      scale: 1;
+    }
+  }
+}
+
+.side {
+  position: relative;
+  padding: 0 $gutter;
+}
+
+.steps {
+  position: relative;
+  height: 100%;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    opacity: 0;
+    translate: 0 60px;
+    visibility: hidden;
+    transition:
+      opacity 0.25s,
+      translate 0.7s $ease,
+      visibility 0.25s;
+
+    &[data-state='past'] {
+      translate: 0 -60px;
+    }
+
+    &[data-state='active'] {
+      opacity: 1;
+      translate: 0;
+      visibility: visible;
+      // the next step waits for the last one to leave, so the two texts never cross
+      transition-delay: 0.25s;
+    }
+  }
+
+  span {
+    font-family: $font-display;
+    font-size: 20px;
+  }
+
+  h3 {
+    margin-top: $space-3;
+    font-family: $font-display;
+    font-size: clamp(30px, 3.4vw, 52px);
+    font-weight: 400;
+  }
+
+  p {
+    max-width: 38ch;
+    margin-top: $space-4;
+    line-height: 1.7;
+  }
+}
+
+.marks {
+  position: absolute;
+  bottom: $space-5;
+  left: $gutter;
+  display: flex;
+  gap: $space-2;
+
+  button {
+    width: 44px;
+    height: 20px;
+    border: 0;
+    background: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)) center / 100% 2px no-repeat;
+    cursor: pointer;
+
+    &[aria-current='true'] {
+      background-image: linear-gradient(#fff, #fff);
+    }
+  }
+}
+
+@media (max-width: $breakpoint-phone) {
+  .panel {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}

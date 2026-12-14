@@ -1,0 +1,179 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr clamp(340px, 30vw, 460px);
+  height: 100svh;
+  background: $color-paper;
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr clamp(130px, 22svh, 220px);
+  min-width: 0;
+  min-height: 0;
+  background: $color-deep;
+  color: #fff;
+}
+
+// floats in the corner of the drawing
+.back {
+  position: absolute;
+  z-index: 1;
+  top: $space-4;
+  left: $space-4;
+  display: flex;
+  gap: $space-2;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  background: $color-paper;
+  color: $color-text;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  @include fill-button($color-accent, #fff);
+  // the mixin makes it relative; it has to stay in its corner
+  position: absolute;
+
+  span {
+    transition: translate 0.35s $ease;
+  }
+
+  &:hover span {
+    translate: -4px;
+  }
+}
+
+.switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: $space-4;
+  font-size: 14px;
+
+  button {
+    padding: 11px 20px;
+    border: 1px solid $color-rule;
+    background: transparent;
+    cursor: pointer;
+    @include fill-button($color-accent, #fff);
+
+    &[aria-pressed='true'] {
+      @include chosen($color-deep, #fff);
+    }
+  }
+}
+
+.plan {
+  min-height: 0;
+}
+
+.section {
+  min-height: 0;
+  padding: $space-2 $space-5;
+
+  > figure {
+    height: 100%;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: $space-5;
+
+  h1 {
+    margin-top: $space-4;
+    font-family: $font-display;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  > p {
+    color: $color-text-muted;
+    font-size: 14px;
+  }
+}
+
+@media #{$planner-stacked} {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    overflow-x: clip;
+  }
+
+  // the drawing stays in view while the choices scroll under it
+  .board {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    grid-template-rows: 1fr;
+    height: 46svh;
+  }
+
+  .section {
+    display: none;
+  }
+
+  // the price stays at hand while choosing
+  .panel > :last-child {
+    position: sticky;
+    z-index: 1;
+    bottom: 0;
+  }
+
+  .scroll {
+    overflow: visible;
+    padding: $space-4;
+
+    h1 {
+      margin-top: 0;
+    }
+  }
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .board {
+    height: 40svh;
+  }
+}
+
+@media #{$planner-short} {
+  .board {
+    grid-template-rows: 1fr;
+  }
+
+  .section {
+    display: none;
+  }
+
+  // one scrolling column beside the drawing, with the price held at its foot
+  .panel {
+    overflow-y: auto;
+
+    > :last-child {
+      position: sticky;
+      z-index: 1;
+      bottom: 0;
+    }
+  }
+
+  .scroll {
+    flex: none;
+    overflow: visible;
+    padding: $space-4;
+
+    h1 {
+      margin-top: 0;
+      font-size: 28px;
+    }
+  }
+}

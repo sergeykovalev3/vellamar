@@ -1,0 +1,32 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-5;
+  padding: $space-5 $gutter;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: $color-deep;
+  color: #d5ded9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.brand {
+  font-size: clamp(30px, 5vw, 64px);
+}
+
+// the signature takes its own line under everything else
+.credit {
+  flex-basis: 100%;
+  padding-top: $space-4;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: center;
+}
+
+.footer a {
+  @include draw-underline;
+}

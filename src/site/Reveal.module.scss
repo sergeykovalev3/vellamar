@@ -1,0 +1,14 @@
+@use '../styles/tokens' as *;
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s $ease,
+    transform 0.9s $ease;
+
+  &[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}

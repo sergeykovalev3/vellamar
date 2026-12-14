@@ -1,0 +1,64 @@
+@use '../../styles/tokens' as *;
+
+.branches {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  img {
+    position: absolute;
+    // dusk light, slightly out of focus as a near object would be
+    filter: brightness(0.55) saturate(0.8) blur(0.6px);
+  }
+}
+
+.right {
+  top: -4%;
+  right: -3%;
+  width: min(34vw, 560px);
+  transform-origin: 100% 0;
+  animation: breeze 7s ease-in-out infinite;
+}
+
+.left {
+  top: 14%;
+  left: -5%;
+  width: min(22vw, 360px);
+  transform-origin: 0 50%;
+  animation: breeze 9s ease-in-out -3s infinite reverse;
+}
+
+// uneven steps read as gusts rather than a pendulum
+@keyframes breeze {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  18% {
+    rotate: 2.4deg;
+  }
+  31% {
+    rotate: 0.8deg;
+  }
+  47% {
+    rotate: 3.1deg;
+  }
+  70% {
+    rotate: -1.6deg;
+  }
+  84% {
+    rotate: -0.4deg;
+  }
+}
+
+@media (max-width: $breakpoint-phone) {
+  .right {
+    top: 8%;
+    width: 62vw;
+  }
+
+  .left {
+    display: none;
+  }
+}

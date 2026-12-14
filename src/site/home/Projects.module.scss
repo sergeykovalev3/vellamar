@@ -1,0 +1,225 @@
+@use '../../styles/tokens' as *;
+@use '../../styles/motion' as *;
+
+$wipe: 1.3s cubic-bezier(0.77, 0, 0.18, 1);
+
+.slider {
+  --from: inset(0 0 0 100%);
+  --push: -22%;
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: $color-deep;
+  color: #fff;
+  touch-action: pan-y;
+
+  &[data-forward='false'] {
+    --from: inset(0 100% 0 0);
+    --push: 22%;
+  }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+
+  &[data-state='previous'] {
+    visibility: visible;
+    z-index: 1;
+
+    .picture {
+      animation: push $wipe both;
+    }
+
+    // the words leave the way they came: down behind their own edge
+    .copy h3 span,
+    .copy p {
+      animation: sink 0.55s cubic-bezier(0.55, 0, 0.8, 0.4) both;
+    }
+
+    .copy h3 span {
+      animation-delay: 0.1s;
+    }
+  }
+
+  &[data-state='active'] {
+    visibility: visible;
+    z-index: 2;
+    animation: wipe $wipe both;
+
+    .picture {
+      animation: arrive 1.5s $ease both;
+    }
+
+    .copy h3 span,
+    .copy p {
+      animation: rise 0.8s $ease 0.6s both;
+    }
+
+    .copy p {
+      animation-delay: 0.7s;
+    }
+  }
+}
+
+.copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 160px $gutter 150px;
+  background: linear-gradient(to top, rgba(6, 18, 20, 0.85), transparent);
+
+  h3 {
+    max-width: 14ch;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    font-family: $font-display;
+    font-size: clamp(36px, 5.6vw, 92px);
+    font-weight: 400;
+    line-height: 1.04;
+
+    span {
+      display: block;
+    }
+  }
+
+  p {
+    max-width: 42ch;
+    margin-top: $space-3;
+    line-height: 1.6;
+  }
+
+  .size {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.heading {
+  position: absolute;
+  z-index: 3;
+  top: 96px;
+  left: $gutter;
+  font-family: $font-display;
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 400;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  inset: auto $gutter $space-5;
+  display: flex;
+  align-items: flex-end;
+  gap: $space-4;
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+.tab {
+  flex: 1;
+  padding: $space-2 0;
+  text-align: left;
+  font-size: 14px;
+  opacity: 0.55;
+  transition:
+    opacity 0.4s,
+    translate 0.4s $ease;
+
+  &:hover {
+    opacity: 1;
+    translate: 0 -4px;
+  }
+
+  i {
+    display: block;
+    height: 2px;
+    margin-top: $space-3;
+    background: rgba(255, 255, 255, 0.3) linear-gradient(#fff, #fff) left / 0 100% no-repeat;
+  }
+
+  &[aria-current='true'] {
+    opacity: 1;
+
+    i {
+      animation: fill 7s linear both paused;
+    }
+  }
+}
+
+.controls[data-playing='true'] .tab[aria-current='true'] i {
+  animation-play-state: running;
+}
+
+.arrow {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  font-size: 20px;
+  @include fill-button($color-paper, $color-text);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: var(--from);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes push {
+  to {
+    translate: var(--push) 0;
+    filter: brightness(0.5);
+  }
+}
+
+@keyframes arrive {
+  from {
+    scale: 1.28;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+
+@keyframes sink {
+  to {
+    opacity: 0;
+    translate: 0 60px;
+  }
+}
+
+@keyframes fill {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (max-width: $breakpoint-phone) {
+  .controls {
+    gap: $space-2;
+  }
+
+  .tab span {
+    display: none;
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+  }
+}

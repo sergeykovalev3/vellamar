@@ -1,0 +1,106 @@
+@use '../../styles/tokens' as *;
+
+// how far the new light has crossed the view
+@property --sweep {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 160%;
+}
+
+.section {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: $color-deep;
+  color: #fff;
+
+  // shade for the words above and the arc below
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(5, 14, 20, 0.55), transparent 36%),
+      linear-gradient(to top, rgba(5, 14, 20, 0.8), transparent 45%);
+    pointer-events: none;
+  }
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+
+  &[data-state='previous'] {
+    visibility: visible;
+    z-index: 1;
+  }
+
+  &[data-state='active'] {
+    visibility: visible;
+    z-index: 2;
+    mask-image: linear-gradient(100deg, #000 calc(var(--sweep) - 55%), transparent var(--sweep));
+    animation: sweep 2.4s cubic-bezier(0.45, 0, 0.35, 1) both;
+  }
+}
+
+.picture {
+  --focus: 62% 50%;
+}
+
+.copy {
+  position: relative;
+  z-index: 4;
+  padding: 104px $gutter 0;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+
+  h2 {
+    max-width: 16ch;
+    font-family: $font-display;
+    font-size: clamp(32px, 4.4vw, 68px);
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  p {
+    max-width: 38ch;
+    margin-top: $space-4;
+    font-size: 18px;
+    line-height: 1.6;
+    animation: appear 1.2s $ease 0.5s both;
+  }
+}
+
+.timer {
+  position: absolute;
+  width: 0;
+  animation: fill 6.5s linear both paused;
+}
+
+.section[data-visible='true'] .timer {
+  animation-play-state: running;
+}
+
+@keyframes sweep {
+  from {
+    --sweep: 0%;
+  }
+  to {
+    --sweep: 160%;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes fill {
+  to {
+    opacity: 0;
+  }
+}

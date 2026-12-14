@@ -1,0 +1,261 @@
+@use '../styles/tokens' as *;
+
+.plan {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  animation: surface 0.9s $ease both;
+}
+
+.presence {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.86;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity 0.55s $ease,
+    scale 0.7s $ease,
+    visibility 0.55s;
+
+  &[data-on='true'] {
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.coping {
+  transition:
+    stroke 0.7s,
+    fill 0.7s;
+}
+
+.shade {
+  opacity: 0;
+  transition: opacity 1s;
+
+  &[data-on='true'] {
+    opacity: 0.55;
+  }
+}
+
+.lamp {
+  opacity: 0;
+  transition:
+    opacity 0.5s,
+    transform 0.7s $ease;
+
+  &[data-on='true'] {
+    opacity: 1;
+  }
+}
+
+.halo {
+  opacity: 0;
+  scale: 0.2;
+  transition:
+    opacity 1s,
+    scale 1.2s $ease;
+
+  &[data-on='true'] {
+    opacity: 0.95;
+    scale: 1;
+  }
+}
+
+.finish {
+  transition: fill 0.6s;
+}
+
+// two nets of light sliding by exactly one tile, so the loop has no seam
+.near,
+.far {
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.near {
+  opacity: 0.42;
+  animation: near 17s linear infinite;
+  animation-play-state: var(--motion, running);
+}
+
+.far {
+  opacity: 0.22;
+  animation: far 29s linear infinite;
+  animation-play-state: var(--motion, running);
+}
+
+.glint {
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+
+.bubble {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  animation: boil 2.4s ease-out infinite;
+  animation-play-state: var(--motion, running);
+}
+
+.fittings {
+  fill: rgba(255, 255, 255, 0.13);
+  stroke: rgba(255, 255, 255, 0.65);
+  stroke-width: 3;
+}
+
+.ladder path {
+  fill: none;
+  stroke: #eef3f4;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.jet path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 30 46;
+  animation: current 0.7s linear infinite;
+  animation-play-state: var(--motion, running);
+}
+
+.cover {
+  transform-box: fill-box;
+  transform-origin: left;
+  scale: 0 1;
+  transition: scale 1.1s cubic-bezier(0.45, 0, 0.25, 1);
+
+  &[data-on='true'] {
+    scale: 1 1;
+  }
+}
+
+.objects image {
+  filter: drop-shadow(14px 18px 12px rgba(10, 20, 12, 0.45));
+}
+
+.dusk {
+  fill: #0a1730;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s;
+
+  &[data-night='true'] {
+    opacity: 0.68;
+  }
+}
+
+.measures {
+  > path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.7));
+  }
+
+  text {
+    fill: #fff;
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+    paint-order: stroke;
+    stroke: rgba(10, 24, 22, 0.75);
+    stroke-width: 9;
+    stroke-linejoin: round;
+  }
+}
+
+.handleX,
+.handleY {
+  // a copy of the drawing can leave the handles out
+  display: var(--handles, inline);
+  touch-action: none;
+
+  circle {
+    fill: $color-paper;
+    stroke: $color-deep;
+    stroke-width: 3;
+    transition: fill 0.3s;
+  }
+
+  path {
+    fill: none;
+    stroke: $color-deep;
+    stroke-width: 4;
+  }
+
+  &:hover circle {
+    fill: #ffd27a;
+  }
+}
+
+// a finger needs more to aim at than the eye needs to see
+.handleX .reach,
+.handleY .reach {
+  fill: transparent;
+  stroke: none;
+}
+
+.handleX {
+  cursor: ew-resize;
+}
+
+.handleY {
+  cursor: ns-resize;
+}
+
+// the drawing is small on a phone, so the numbers and handles grow with it
+@media (max-width: $breakpoint-phone), #{$planner-short} {
+  .measures text {
+    font-size: 62px;
+  }
+
+  .handleX circle:not(.reach),
+  .handleY circle:not(.reach) {
+    r: 56px;
+  }
+
+  .reach {
+    r: 90px;
+  }
+}
+
+@keyframes surface {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes near {
+  to {
+    transform: translate(420px, 420px);
+  }
+}
+
+@keyframes far {
+  to {
+    transform: translate(-610px, 610px);
+  }
+}
+
+@keyframes current {
+  to {
+    stroke-dashoffset: 76;
+  }
+}
+
+@keyframes boil {
+  from {
+    r: 8px;
+    opacity: 0.9;
+  }
+  to {
+    r: 92px;
+    opacity: 0;
+  }
+}

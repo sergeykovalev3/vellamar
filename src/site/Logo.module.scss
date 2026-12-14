@@ -1,0 +1,27 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: $font-display;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mark {
+  width: 1.3em;
+  height: 1.55em;
+  background: currentColor;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  transition: rotate 0.8s $ease;
+}
+
+// the arch turns over into its own reflection
+.logo:hover .mark {
+  rotate: x 180deg;
+}

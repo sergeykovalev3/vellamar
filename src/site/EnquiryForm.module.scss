@@ -1,0 +1,198 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+// the form and its answer hand over to each other
+.card form,
+.done {
+  animation: appear 0.7s $ease both;
+}
+
+// the answer sits in the middle of the room the form left
+.card[data-phase='sent'] {
+  display: grid;
+}
+
+// while it is being sent the form holds for a moment, then makes way
+.card[data-phase='sending'] form {
+  pointer-events: none;
+  animation: depart 0.5s 0.6s $ease forwards;
+}
+
+@keyframes depart {
+  to {
+    opacity: 0;
+    translate: 0 -14px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+// the frame around the form belongs to whoever places it
+.card {
+  color: $color-text;
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-5 $space-4;
+  }
+
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    gap: $space-2;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: $space-3;
+    font-family: $font-display;
+    font-size: 24px;
+  }
+}
+
+.chip {
+  cursor: pointer;
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  span {
+    display: block;
+    padding: 10px 16px;
+    border: 1px solid $color-rule;
+    font-size: 14px;
+    @include fill-button($color-accent, #fff);
+  }
+
+  &:hover span {
+    border-color: $color-accent;
+    color: #fff;
+
+    &::before {
+      transform: scaleY(1);
+    }
+  }
+
+  input:checked + span,
+  &:hover input:checked + span {
+    @include chosen($color-deep, #fff);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid $color-accent;
+    outline-offset: 2px;
+  }
+}
+
+// the label rests in the field and lifts when there is something to type
+.field {
+  position: relative;
+  display: flex;
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 22px 0 8px;
+    border: 0;
+    border-bottom: 1px solid $color-rule;
+    background: linear-gradient($color-accent, $color-accent) left bottom / 0 2px no-repeat;
+    font: inherit;
+    font-size: 17px;
+    resize: none;
+    outline: none;
+    transition: background-size 0.5s $ease;
+
+    &:focus {
+      background-size: 100% 2px;
+    }
+  }
+
+  span {
+    position: absolute;
+    top: 22px;
+    left: 0;
+    color: $color-text-muted;
+    pointer-events: none;
+    transition:
+      top 0.3s $ease,
+      font-size 0.3s $ease;
+  }
+
+  input:focus + span,
+  input:not(:placeholder-shown) + span,
+  textarea:focus + span,
+  textarea:not(:placeholder-shown) + span {
+    top: 0;
+    font-size: 12px;
+  }
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.send,
+.again {
+  justify-self: start;
+  padding: 17px 36px;
+  border: 0;
+  background: $color-deep;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  @include fill-button($color-accent, #fff);
+}
+
+.done {
+  display: grid;
+  justify-items: start;
+  gap: $space-4;
+  min-height: 360px;
+  align-content: center;
+
+  svg {
+    width: 72px;
+    fill: none;
+    stroke: $color-accent;
+    stroke-width: 2;
+
+    circle,
+    path {
+      stroke-dasharray: 160;
+      animation: draw 1s $ease both;
+    }
+
+    path {
+      animation-delay: 0.45s;
+    }
+  }
+
+  p {
+    max-width: 30ch;
+    font-family: $font-display;
+    font-size: 26px;
+    line-height: 1.35;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+
+@media (max-width: $breakpoint-phone) {
+  .card form {
+    grid-template-columns: 1fr;
+  }
+}

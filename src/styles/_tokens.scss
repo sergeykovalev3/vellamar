@@ -1,0 +1,27 @@
+$color-water: #3fd0d8;
+
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 20px;
+$space-5: 28px;
+
+$breakpoint-phone: 767px;
+// the planner puts the drawing above the choices on anything held upright
+$planner-stacked: '(max-width: 599px), (orientation: portrait) and (max-width: 1100px)';
+// a phone on its side: wide enough for two columns, too low for everything in them
+$planner-short: '(orientation: landscape) and (max-height: 540px)';
+$font: 'Manrope Variable', system-ui, sans-serif;
+$font-display: 'Marcellus', Georgia, serif;
+
+// site
+$color-paper: #ece8e0;
+$color-text: #172321;
+$color-text-muted: #56625f;
+$color-rule: rgba(23, 35, 33, 0.2);
+$color-deep: #102b2c;
+$color-accent: #1f8f8a;
+
+$gutter: clamp(20px, 5vw, 80px);
+$section: clamp(80px, 11vw, 180px);
+$ease: cubic-bezier(0.2, 0.7, 0.1, 1);

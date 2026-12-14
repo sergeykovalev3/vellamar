@@ -1,0 +1,21 @@
+@use '../../styles/tokens' as *;
+
+.statement {
+  padding: $section $gutter;
+
+  p {
+    max-width: 24ch;
+    font-family: $font-display;
+    font-size: clamp(30px, 4.6vw, 72px);
+    line-height: 1.18;
+  }
+
+  span {
+    opacity: 0.1;
+    transition: opacity 0.7s ease calc(var(--order) * 45ms);
+  }
+
+  &[data-visible='true'] span {
+    opacity: 1;
+  }
+}

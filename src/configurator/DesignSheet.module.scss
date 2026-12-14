@@ -1,0 +1,47 @@
+@use '../styles/tokens' as *;
+
+.sheet {
+  margin-top: $space-5;
+  padding-top: $space-5;
+  border-top: 1px solid $color-rule;
+
+  h3 {
+    margin-bottom: $space-3;
+    font-family: $font-display;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  svg {
+    --handles: none;
+    --motion: paused;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: $color-deep;
+    pointer-events: none;
+  }
+
+  dl {
+    margin: $space-4 0 0;
+    font-size: 14px;
+  }
+
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-4;
+    padding: $space-2 0;
+    border-bottom: 1px solid $color-rule;
+  }
+
+  dt {
+    color: $color-text-muted;
+  }
+
+  dd {
+    margin: 0;
+    text-align: right;
+  }
+}

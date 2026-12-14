@@ -1,0 +1,106 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+.dialog {
+  width: min(680px, calc(100vw - 24px));
+  max-height: calc(100svh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  background: $color-paper;
+  color: $color-text;
+  animation: arrive 0.55s $ease both;
+
+  &::backdrop {
+    background: rgba(5, 16, 18, 0.7);
+    animation: dim 0.55s both;
+  }
+
+  &[data-closing='true'] {
+    animation: leave 0.35s $ease both;
+
+    &::backdrop {
+      animation: undim 0.35s both;
+    }
+  }
+}
+
+.body {
+  padding: clamp(20px, 4vw, 44px);
+
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-4;
+    margin-bottom: $space-4;
+  }
+
+  h2 {
+    font-family: $font-display;
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+}
+
+.dialog[data-phase='sending'] section {
+  animation: fade-away 0.5s 0.6s $ease forwards;
+}
+
+.dialog[data-phase='sent'] {
+  overflow: hidden;
+
+  header {
+    justify-content: flex-end;
+    margin: 0;
+  }
+
+  h2 {
+    display: none;
+  }
+}
+
+@keyframes fade-away {
+  to {
+    opacity: 0;
+  }
+}
+
+.close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $color-rule;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  @include fill-button($color-deep, #fff);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: 0 30px;
+  }
+}
+
+@keyframes dim {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes undim {
+  to {
+    opacity: 0;
+  }
+}

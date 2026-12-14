@@ -1,0 +1,120 @@
+@use '../../styles/tokens' as *;
+
+$morph: 0.9s $ease;
+$coping: 14px;
+
+.plan {
+  // the largest pool fills 80% of the drawing; the rest is room for the measurements
+  --max: 80cqw;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 600 / 380;
+}
+
+.pool {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--w) * var(--max));
+  height: calc(var(--h) * var(--max) / 2);
+  translate: -50% -50%;
+  border: $coping solid #ded5c5;
+  box-sizing: content-box;
+  outline: 1px solid rgba(23, 35, 33, 0.5);
+  box-shadow: 0 30px 50px rgba(23, 35, 33, 0.2);
+  transition:
+    width $morph,
+    height $morph;
+
+  // the shadow the coping casts into the water
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 6px 8px 18px rgba(2, 30, 34, 0.55);
+    pointer-events: none;
+  }
+}
+
+.water {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  > div {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: var(--max);
+    height: calc(var(--max) / 2);
+    translate: -50% -50%;
+  }
+}
+
+.steps {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 46px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 1px, rgba(255, 255, 255, 0.14) 1px 15px);
+}
+
+.length,
+.width {
+  position: absolute;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    top $morph,
+    left $morph,
+    width $morph,
+    height $morph;
+
+  &::before {
+    content: '';
+    position: absolute;
+    background: $color-text;
+  }
+}
+
+.length {
+  top: calc(50% + var(--h) * var(--max) / 4 + #{$coping} + 22px);
+  left: 50%;
+  width: calc(var(--w) * var(--max));
+  padding-top: 8px;
+  translate: -50%;
+  text-align: center;
+
+  &::before {
+    inset: 0 0 auto;
+    height: 1px;
+  }
+}
+
+.width {
+  top: 50%;
+  left: calc(50% + var(--w) * var(--max) / 2 + #{$coping} + 14px);
+  display: flex;
+  align-items: center;
+  height: calc(var(--h) * var(--max) / 2);
+  padding-left: 10px;
+  translate: 0 -50%;
+
+  &::before {
+    inset: 0 auto 0 0;
+    width: 1px;
+  }
+}
+
+@media (max-width: $breakpoint-phone) {
+  .plan {
+    --max: 74cqw;
+  }
+
+  .steps {
+    width: 30px;
+    background-size: 10px;
+  }
+}

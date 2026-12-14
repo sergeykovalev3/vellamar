@@ -1,0 +1,141 @@
+@use '../styles/tokens' as *;
+@use '../styles/motion' as *;
+
+.summary {
+  container-type: inline-size;
+  position: relative;
+  padding: $space-4 $space-5;
+  border-top: 1px solid $color-rule;
+  background: $color-paper;
+}
+
+// the breakdown slides up over the choices; nothing around it has to move
+.details {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 100%;
+  padding: $space-4 $space-5 $space-2;
+  border-top: 1px solid $color-rule;
+  background: $color-paper;
+  box-shadow: 0 -18px 30px rgba(23, 35, 33, 0.14);
+  visibility: hidden;
+  clip-path: inset(100% 0 0 0);
+  translate: 0 14px;
+  transition:
+    clip-path 0.5s $ease,
+    translate 0.5s $ease,
+    visibility 0.5s;
+
+  &[data-open='true'] {
+    visibility: visible;
+    clip-path: inset(-40px 0 0 0);
+    translate: 0;
+  }
+}
+
+.lines {
+  margin: 0;
+  font-size: 14px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: $space-1 0;
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-1 $space-4;
+  color: $color-text-muted;
+  font-size: 13px;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: $space-2;
+  margin-top: $space-2;
+
+  p {
+    margin-right: auto;
+  }
+
+  small {
+    display: block;
+    color: $color-text-muted;
+    font-size: 12px;
+  }
+
+  output {
+    display: block;
+    font-family: $font-display;
+    font-size: 36px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+
+  button {
+    padding: 9px 14px;
+    border: 1px solid $color-rule;
+    background: transparent;
+    font-size: 13px;
+    cursor: pointer;
+    @include fill-button($color-deep, #fff);
+  }
+}
+
+// the one action that matters takes the full width
+.total .order {
+  flex-basis: 100%;
+  padding: 15px;
+  border-color: $color-accent;
+  background: $color-accent;
+  color: #fff;
+  font-size: 15px;
+}
+
+// in a narrow column the two small actions share a row under the figure
+@container (max-width: 300px) {
+  .total p {
+    flex-basis: 100%;
+  }
+
+  .total button {
+    flex: 1;
+  }
+}
+
+// on a phone the bar floats over the choices, so it stays low
+@media (max-width: $breakpoint-phone), #{$planner-short} {
+  .summary {
+    padding: $space-2 $space-4;
+  }
+
+  .facts {
+    display: none;
+  }
+
+  .total {
+    margin-top: 0;
+
+    output {
+      font-size: 26px;
+    }
+
+    button {
+      padding: 7px 10px;
+    }
+
+    .order {
+      padding: 10px;
+    }
+  }
+}
